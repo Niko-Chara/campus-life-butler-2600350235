@@ -1,0 +1,33 @@
+# C 编译产物
+*.exe
+*.o
+*.obj
+*.out
+*.a
+*.pdb
+*.ilk
+*.idb
+*.exp
+*.lib
+
+# 构建目录
+build/
+bin/
+Debug/
+Release/
+x64/
+x86/
+
+# 编辑器与系统文件
+.vscode/
+.idea/
+*.swp
+.DS_Store
+Thumbs.db
+
+# 日志与临时文件
+*.log
+*.tmp
+
+# 程序运行时生成的本地数据文件
+data.txt
