@@ -14,6 +14,20 @@
 #define LOGIN_ACCOUNT "2600350235"
 #define LOGIN_PASSWORD "123456"
 
+// 学生个人信息结构体
+typedef struct
+{
+    char id[20];      // 学号
+    char name[30];    // 姓名
+    char gender[10];  // 性别
+    char dorm[30];    // 宿舍
+    char phone[20];   // 联系电话
+} Student;
+
+// 当前学生的个人信息与录入状态
+Student g_student;
+int g_hasStudent = 0;
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
@@ -144,13 +158,101 @@ int userLogin()
     return 0;
 }
 
-// ====================== 【待学生迭代2】个人信息管理（结构体知识点）======================
+// 录入学生个人信息
+void inputStudentInfo()
+{
+    printf("请输入学号：");
+    scanf("%19s", g_student.id);
+    printf("请输入姓名：");
+    scanf("%29s", g_student.name);
+    printf("请输入性别：");
+    scanf("%9s", g_student.gender);
+    printf("请输入宿舍：");
+    scanf("%29s", g_student.dorm);
+    printf("请输入联系电话：");
+    scanf("%19s", g_student.phone);
+    g_hasStudent = 1;
+    printf("个人信息录入成功！\n");
+}
+
+// 查看学生个人信息
+void showStudentInfo()
+{
+    if (!g_hasStudent)
+    {
+        printf("尚未录入个人信息，请先选择录入。\n");
+        return;
+    }
+    printf("\n----- 个人信息 -----\n");
+    printf("学号：%s\n", g_student.id);
+    printf("姓名：%s\n", g_student.name);
+    printf("性别：%s\n", g_student.gender);
+    printf("宿舍：%s\n", g_student.dorm);
+    printf("联系电话：%s\n", g_student.phone);
+}
+
+// 修改学生个人信息
+void modifyStudentInfo()
+{
+    if (!g_hasStudent)
+    {
+        printf("尚未录入个人信息，请先选择录入。\n");
+        return;
+    }
+    printf("请重新输入要修改的个人信息：\n");
+    printf("请输入学号：");
+    scanf("%19s", g_student.id);
+    printf("请输入姓名：");
+    scanf("%29s", g_student.name);
+    printf("请输入性别：");
+    scanf("%9s", g_student.gender);
+    printf("请输入宿舍：");
+    scanf("%29s", g_student.dorm);
+    printf("请输入联系电话：");
+    scanf("%19s", g_student.phone);
+    printf("个人信息修改成功！\n");
+}
+
+// ====================== 模块2：个人信息管理（结构体知识点）======================
 // 实训任务：掌握结构体定义、成员赋值、信息增查改
-// 当前状态：空函数，后续学生自定义学生结构体并完善功能
 void studentInfo()
 {
-    printf("\n===== 个人信息管理 =====\n");
-    printf("【功能待完善：请使用结构体实现信息管理】\n");
+    int choice;
+
+    while (1)
+    {
+        printf("\n===== 个人信息管理 =====\n");
+        printf(" 1. 录入个人信息\n");
+        printf(" 2. 查看个人信息\n");
+        printf(" 3. 修改个人信息\n");
+        printf(" 0. 返回主菜单\n");
+        printf("请输入功能编号：");
+        if (scanf("%d", &choice) != 1)
+        {
+            while (getchar() != '\n')
+            {
+            }
+            printf("输入错误，请输入数字！\n");
+            continue;
+        }
+        switch (choice)
+        {
+            case 1:
+                inputStudentInfo();
+                break;
+            case 2:
+                showStudentInfo();
+                break;
+            case 3:
+                modifyStudentInfo();
+                break;
+            case 0:
+                return;
+            default:
+                printf("输入错误，请输入0-3的有效编号！\n");
+                break;
+        }
+    }
 }
 
 // ====================== 【待学生迭代3】校园作息查询（分支+循环知识点）======================
