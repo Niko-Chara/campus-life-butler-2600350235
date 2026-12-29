@@ -10,6 +10,10 @@
 #include <stdlib.h>
 #include <time.h>
 
+// 登录校验使用的账号与密码（课程演示用）
+#define LOGIN_ACCOUNT "2600350235"
+#define LOGIN_PASSWORD "123456"
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
