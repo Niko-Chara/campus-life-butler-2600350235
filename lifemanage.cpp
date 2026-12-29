@@ -10,6 +10,10 @@
 #include <stdlib.h>
 #include <time.h>
 
+// 登录校验使用的账号与密码（课程演示用）
+#define LOGIN_ACCOUNT "2600350235"
+#define LOGIN_PASSWORD "123456"
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
@@ -37,7 +41,7 @@ void defenseDraw();
 void loadData();                      
 void saveData();                      
 
-// ====================== 主函数（程序固定入口，无需修改）======================
+// ====================== 主函数（程序入口）======================
 int main()
 {
     // 程序启动：加载本地文件数据（后续迭代完善）
@@ -45,8 +49,8 @@ int main()
 
     printf("========== 欢迎使用校园生活管家系统 ==========\n");
     
-    // 系统登录校验
-   // if(userLogin() == 1)
+    // 系统登录校验：连续三次失败则退出
+    if (userLogin() == 1)
     {
         // 登录成功，进入系统主循环
         while(1)
@@ -55,9 +59,9 @@ int main()
             menuSelect();
         }
     }
-   // else
+    else
     {
-    //    printf("连续登录失败，程序退出！\n");
+        printf("连续登录失败，程序退出！\n");
     }
 
     // 程序退出：保存数据至文件（后续迭代完善）
@@ -108,15 +112,36 @@ void menuSelect()
 // 当前状态：空逻辑框架，学生自主编写账号密码校验功能
 int userLogin()
 {
-    // 【学生开发任务】
-    // 1. 定义字符数组存储账号、密码
-    // 2. 实现字符串输入功能
-    // 3. 使用strcmp完成账号密码校验
-    // 4. 返回1=登录成功，0=登录失败
+    char account[32];
+    char password[32];
+    int i;
 
     printf("\n===== 用户登录 =====\n");
-    printf("【功能待完善：请实现字符串登录验证】\n");
-    return 1; // 初始默认放行，方便前期框架调试
+    for (i = 0; i < 3; i++)
+    {
+        printf("请输入账号：");
+        if (scanf("%31s", account) != 1)
+        {
+            printf("输入无效，登录取消。\n");
+            return 0;
+        }
+        printf("请输入密码：");
+        if (scanf("%31s", password) != 1)
+        {
+            printf("输入无效，登录取消。\n");
+            return 0;
+        }
+        if (strcmp(account, LOGIN_ACCOUNT) == 0 && strcmp(password, LOGIN_PASSWORD) == 0)
+        {
+            printf("登录成功！\n");
+            return 1;
+        }
+        if (i < 2)
+        {
+            printf("账号或密码错误，还有 %d 次机会。\n", 2 - i);
+        }
+    }
+    return 0;
 }
 
 // ====================== 【待学生迭代2】个人信息管理（结构体知识点）======================
