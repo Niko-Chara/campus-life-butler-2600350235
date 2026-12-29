@@ -213,13 +213,46 @@ void modifyStudentInfo()
     printf("个人信息修改成功！\n");
 }
 
-// ====================== 【待学生迭代2】个人信息管理（结构体知识点）======================
+// ====================== 模块2：个人信息管理（结构体知识点）======================
 // 实训任务：掌握结构体定义、成员赋值、信息增查改
-// 当前状态：空函数，后续学生自定义学生结构体并完善功能
 void studentInfo()
 {
-    printf("\n===== 个人信息管理 =====\n");
-    printf("【功能待完善：请使用结构体实现信息管理】\n");
+    int choice;
+
+    while (1)
+    {
+        printf("\n===== 个人信息管理 =====\n");
+        printf(" 1. 录入个人信息\n");
+        printf(" 2. 查看个人信息\n");
+        printf(" 3. 修改个人信息\n");
+        printf(" 0. 返回主菜单\n");
+        printf("请输入功能编号：");
+        if (scanf("%d", &choice) != 1)
+        {
+            while (getchar() != '\n')
+            {
+            }
+            printf("输入错误，请输入数字！\n");
+            continue;
+        }
+        switch (choice)
+        {
+            case 1:
+                inputStudentInfo();
+                break;
+            case 2:
+                showStudentInfo();
+                break;
+            case 3:
+                modifyStudentInfo();
+                break;
+            case 0:
+                return;
+            default:
+                printf("输入错误，请输入0-3的有效编号！\n");
+                break;
+        }
+    }
 }
 
 // ====================== 【待学生迭代3】校园作息查询（分支+循环知识点）======================
