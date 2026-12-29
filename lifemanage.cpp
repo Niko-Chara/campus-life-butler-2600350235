@@ -191,6 +191,28 @@ void showStudentInfo()
     printf("联系电话：%s\n", g_student.phone);
 }
 
+// 修改学生个人信息
+void modifyStudentInfo()
+{
+    if (!g_hasStudent)
+    {
+        printf("尚未录入个人信息，请先选择录入。\n");
+        return;
+    }
+    printf("请重新输入要修改的个人信息：\n");
+    printf("请输入学号：");
+    scanf("%19s", g_student.id);
+    printf("请输入姓名：");
+    scanf("%29s", g_student.name);
+    printf("请输入性别：");
+    scanf("%9s", g_student.gender);
+    printf("请输入宿舍：");
+    scanf("%29s", g_student.dorm);
+    printf("请输入联系电话：");
+    scanf("%19s", g_student.phone);
+    printf("个人信息修改成功！\n");
+}
+
 // ====================== 【待学生迭代2】个人信息管理（结构体知识点）======================
 // 实训任务：掌握结构体定义、成员赋值、信息增查改
 // 当前状态：空函数，后续学生自定义学生结构体并完善功能
