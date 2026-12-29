@@ -112,15 +112,36 @@ void menuSelect()
 // 当前状态：空逻辑框架，学生自主编写账号密码校验功能
 int userLogin()
 {
-    // 【学生开发任务】
-    // 1. 定义字符数组存储账号、密码
-    // 2. 实现字符串输入功能
-    // 3. 使用strcmp完成账号密码校验
-    // 4. 返回1=登录成功，0=登录失败
+    char account[32];
+    char password[32];
+    int i;
 
     printf("\n===== 用户登录 =====\n");
-    printf("【功能待完善：请实现字符串登录验证】\n");
-    return 1; // 初始默认放行，方便前期框架调试
+    for (i = 0; i < 3; i++)
+    {
+        printf("请输入账号：");
+        if (scanf("%31s", account) != 1)
+        {
+            printf("输入无效，登录取消。\n");
+            return 0;
+        }
+        printf("请输入密码：");
+        if (scanf("%31s", password) != 1)
+        {
+            printf("输入无效，登录取消。\n");
+            return 0;
+        }
+        if (strcmp(account, LOGIN_ACCOUNT) == 0 && strcmp(password, LOGIN_PASSWORD) == 0)
+        {
+            printf("登录成功！\n");
+            return 1;
+        }
+        if (i < 2)
+        {
+            printf("账号或密码错误，还有 %d 次机会。\n", 2 - i);
+        }
+    }
+    return 0;
 }
 
 // ====================== 【待学生迭代2】个人信息管理（结构体知识点）======================
