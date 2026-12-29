@@ -14,6 +14,20 @@
 #define LOGIN_ACCOUNT "2600350235"
 #define LOGIN_PASSWORD "123456"
 
+// 学生个人信息结构体
+typedef struct
+{
+    char id[20];      // 学号
+    char name[30];    // 姓名
+    char gender[10];  // 性别
+    char dorm[30];    // 宿舍
+    char phone[20];   // 联系电话
+} Student;
+
+// 当前学生的个人信息与录入状态
+Student g_student;
+int g_hasStudent = 0;
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
