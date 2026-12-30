@@ -52,6 +52,11 @@ static const ScheduleItem g_schedule[] = {
 
 static const int g_scheduleCount = (int)(sizeof(g_schedule) / sizeof(g_schedule[0]));
 
+// 打卡统计数据
+int g_signTotal = 0;          // 累计签到次数
+int g_signStreak = 0;         // 连续签到天数
+char g_lastSignDate[11] = ""; // 最近一次签到的日期
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
@@ -326,12 +331,93 @@ void scheduleSearch()
     }
 }
 
-// ====================== 【待学生迭代4】每日打卡签到（循环计数知识点）======================
+// 获取当前日期，格式为 YYYY-MM-DD
+static void getTodayString(char *buf, int size)
+{
+    time_t now = time(NULL);
+    struct tm *lt = localtime(&now);
+
+    if (lt != NULL)
+    {
+        strftime(buf, (size_t)size, "%Y-%m-%d", lt);
+    }
+    else if (size > 0)
+    {
+        buf[0] = '\0';
+    }
+}
+
+// 判断上次签到日期是否为今天的前一天
+static int isYesterday(const char *lastDate)
+{
+    struct tm prev;
+    struct tm todayTm;
+    time_t now = time(NULL);
+    time_t prevTime;
+    time_t todayTime;
+    struct tm *lt;
+
+    if (lastDate == NULL || lastDate[0] == '\0')
+    {
+        return 0;
+    }
+    memset(&prev, 0, sizeof(prev));
+    if (sscanf(lastDate, "%d-%d-%d", &prev.tm_year, &prev.tm_mon, &prev.tm_mday) != 3)
+    {
+        return 0;
+    }
+    prev.tm_year -= 1900;
+    prev.tm_mon -= 1;
+    prev.tm_isdst = -1;
+    prevTime = mktime(&prev);
+    lt = localtime(&now);
+    if (lt == NULL)
+    {
+        return 0;
+    }
+    todayTm = *lt;
+    todayTm.tm_hour = 0;
+    todayTm.tm_min = 0;
+    todayTm.tm_sec = 0;
+    todayTm.tm_isdst = -1;
+    todayTime = mktime(&todayTm);
+    if (prevTime == (time_t)-1 || todayTime == (time_t)-1)
+    {
+        return 0;
+    }
+    return difftime(todayTime, prevTime) == 86400.0;
+}
+
+// ====================== 模块4：每日打卡签到（循环计数知识点）======================
 // 实训任务：掌握变量累加、循环统计、次数计数逻辑
 void dailySign()
 {
+    char today[11];
+
     printf("\n===== 每日打卡签到 =====\n");
-    printf("【功能待完善：请实现打卡与循环计数统计】\n");
+    getTodayString(today, sizeof(today));
+    if (strcmp(today, g_lastSignDate) == 0)
+    {
+        printf("今天（%s）已经签到过了。\n", today);
+        printf("累计签到 %d 次，连续签到 %d 天。\n", g_signTotal, g_signStreak);
+        return;
+    }
+    if (isYesterday(g_lastSignDate))
+    {
+        g_signStreak++;
+    }
+    else
+    {
+        g_signStreak = 1;
+    }
+    g_signTotal++;
+    strcpy(g_lastSignDate, today);
+    printf("签到成功！今天是 %s\n", today);
+    printf("连续签到 %d 天，累计签到 %d 次。\n", g_signStreak, g_signTotal);
+    if (g_signStreak >= 7)
+    {
+        printf("已经连续签到 %d 天，继续保持！\n", g_signStreak);
+    }
 }
 
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
