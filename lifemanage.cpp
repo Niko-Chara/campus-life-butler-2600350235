@@ -283,8 +283,47 @@ void studentInfo()
 // 实训任务：练习if-else分支、for/while循环遍历匹配数据
 void scheduleSearch()
 {
+    int day;
+    int i;
+    int found = 0;
+    time_t now;
+    struct tm *lt;
+    const char *dayNames[] = {"", "星期一", "星期二", "星期三", "星期四", "星期五", "星期六", "星期日"};
+
     printf("\n===== 校园作息查询 =====\n");
-    printf("【功能待完善：请使用分支循环实现作息查询】\n");
+    printf("请输入要查询的星期（1-7，0=今天）：");
+    if (scanf("%d", &day) != 1)
+    {
+        while (getchar() != '\n')
+        {
+        }
+        printf("输入错误，请输入数字！\n");
+        return;
+    }
+    if (day == 0)
+    {
+        now = time(NULL);
+        lt = localtime(&now);
+        day = (lt->tm_wday == 0) ? 7 : lt->tm_wday;
+    }
+    if (day < 1 || day > 7)
+    {
+        printf("输入错误，请输入0-7之间的数字！\n");
+        return;
+    }
+    printf("\n%s的课程安排：\n", dayNames[day]);
+    for (i = 0; i < g_scheduleCount; i++)
+    {
+        if (g_schedule[i].day == day)
+        {
+            printf("  %s  %s  %s\n", g_schedule[i].time, g_schedule[i].course, g_schedule[i].room);
+            found = 1;
+        }
+    }
+    if (!found)
+    {
+        printf("  当天没有课程，好好休息。\n");
+    }
 }
 
 // ====================== 【待学生迭代4】每日打卡签到（循环计数知识点）======================
