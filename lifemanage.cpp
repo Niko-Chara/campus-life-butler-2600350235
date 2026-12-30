@@ -52,6 +52,11 @@ static const ScheduleItem g_schedule[] = {
 
 static const int g_scheduleCount = (int)(sizeof(g_schedule) / sizeof(g_schedule[0]));
 
+// 打卡统计数据
+int g_signTotal = 0;          // 累计签到次数
+int g_signStreak = 0;         // 连续签到天数
+char g_lastSignDate[11] = ""; // 最近一次签到的日期
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
