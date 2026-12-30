@@ -603,13 +603,48 @@ void scoreManage()
     }
 }
 
-// ====================== 【待学生迭代6】答辩抽签排序（随机数算法知识点）======================
+// ====================== 模块6：答辩抽签排序（随机数算法知识点）======================
 // 实训任务：掌握随机数种子生成、数组乱序算法
 void defenseDraw()
 {
-    printf("\n===== 答辩随机抽签 =====\n");
-    printf("【功能待完善：请实现随机数抽签排序功能】\n");
-    
+    const char *fallbackNames[] = {"张三", "李四", "王五", "赵六", "钱七", "孙八"};
+    const char *names[50];
+    int count;
+    int i;
+    int j;
+    const char *temp;
+
+    printf("\n===== 答辩抽签排序 =====\n");
+    if (g_scoreCount > 0)
+    {
+        count = g_scoreCount;
+        for (i = 0; i < count; i++)
+        {
+            names[i] = g_scores[i].name;
+        }
+    }
+    else
+    {
+        count = (int)(sizeof(fallbackNames) / sizeof(fallbackNames[0]));
+        for (i = 0; i < count; i++)
+        {
+            names[i] = fallbackNames[i];
+        }
+        printf("未找到成绩名单，使用默认演示名单（%d 人）。\n", count);
+    }
+    srand((unsigned int)time(NULL));
+    for (i = count - 1; i > 0; i--)
+    {
+        j = rand() % (i + 1);
+        temp = names[i];
+        names[i] = names[j];
+        names[j] = temp;
+    }
+    printf("本次答辩抽签顺序：\n");
+    for (i = 0; i < count; i++)
+    {
+        printf("%2d. %s\n", i + 1, names[i]);
+    }
 }
 
 // ====================== 【待学生迭代7】文件读写（文件操作知识点）======================
