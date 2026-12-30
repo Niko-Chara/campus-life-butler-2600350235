@@ -331,6 +331,63 @@ void scheduleSearch()
     }
 }
 
+// 获取当前日期，格式为 YYYY-MM-DD
+static void getTodayString(char *buf, int size)
+{
+    time_t now = time(NULL);
+    struct tm *lt = localtime(&now);
+
+    if (lt != NULL)
+    {
+        strftime(buf, (size_t)size, "%Y-%m-%d", lt);
+    }
+    else if (size > 0)
+    {
+        buf[0] = '\0';
+    }
+}
+
+// 判断上次签到日期是否为今天的前一天
+static int isYesterday(const char *lastDate)
+{
+    struct tm prev;
+    struct tm todayTm;
+    time_t now = time(NULL);
+    time_t prevTime;
+    time_t todayTime;
+    struct tm *lt;
+
+    if (lastDate == NULL || lastDate[0] == '\0')
+    {
+        return 0;
+    }
+    memset(&prev, 0, sizeof(prev));
+    if (sscanf(lastDate, "%d-%d-%d", &prev.tm_year, &prev.tm_mon, &prev.tm_mday) != 3)
+    {
+        return 0;
+    }
+    prev.tm_year -= 1900;
+    prev.tm_mon -= 1;
+    prev.tm_isdst = -1;
+    prevTime = mktime(&prev);
+    lt = localtime(&now);
+    if (lt == NULL)
+    {
+        return 0;
+    }
+    todayTm = *lt;
+    todayTm.tm_hour = 0;
+    todayTm.tm_min = 0;
+    todayTm.tm_sec = 0;
+    todayTm.tm_isdst = -1;
+    todayTime = mktime(&todayTm);
+    if (prevTime == (time_t)-1 || todayTime == (time_t)-1)
+    {
+        return 0;
+    }
+    return difftime(todayTime, prevTime) == 86400.0;
+}
+
 // ====================== 【待学生迭代4】每日打卡签到（循环计数知识点）======================
 // 实训任务：掌握变量累加、循环统计、次数计数逻辑
 void dailySign()
