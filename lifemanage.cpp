@@ -388,12 +388,36 @@ static int isYesterday(const char *lastDate)
     return difftime(todayTime, prevTime) == 86400.0;
 }
 
-// ====================== 【待学生迭代4】每日打卡签到（循环计数知识点）======================
+// ====================== 模块4：每日打卡签到（循环计数知识点）======================
 // 实训任务：掌握变量累加、循环统计、次数计数逻辑
 void dailySign()
 {
+    char today[11];
+
     printf("\n===== 每日打卡签到 =====\n");
-    printf("【功能待完善：请实现打卡与循环计数统计】\n");
+    getTodayString(today, sizeof(today));
+    if (strcmp(today, g_lastSignDate) == 0)
+    {
+        printf("今天（%s）已经签到过了。\n", today);
+        printf("累计签到 %d 次，连续签到 %d 天。\n", g_signTotal, g_signStreak);
+        return;
+    }
+    if (isYesterday(g_lastSignDate))
+    {
+        g_signStreak++;
+    }
+    else
+    {
+        g_signStreak = 1;
+    }
+    g_signTotal++;
+    strcpy(g_lastSignDate, today);
+    printf("签到成功！今天是 %s\n", today);
+    printf("连续签到 %d 天，累计签到 %d 次。\n", g_signStreak, g_signTotal);
+    if (g_signStreak >= 7)
+    {
+        printf("已经连续签到 %d 天，继续保持！\n", g_signStreak);
+    }
 }
 
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
