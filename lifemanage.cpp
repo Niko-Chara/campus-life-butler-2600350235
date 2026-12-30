@@ -457,6 +457,33 @@ void inputScore()
     printf("成绩录入成功！当前共有 %d 条记录。\n", g_scoreCount);
 }
 
+// 统计平均分与最高分
+void showScoreStats()
+{
+    int i;
+    float sum = 0.0f;
+    float max;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    max = g_scores[0].score;
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        sum += g_scores[i].score;
+        if (g_scores[i].score > max)
+        {
+            max = g_scores[i].score;
+        }
+    }
+    printf("\n----- 成绩统计 -----\n");
+    printf("人数：%d\n", g_scoreCount);
+    printf("平均分：%.2f\n", sum / g_scoreCount);
+    printf("最高分：%.2f\n", max);
+}
+
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
 void scoreManage()
