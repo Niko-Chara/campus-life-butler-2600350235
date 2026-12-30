@@ -28,6 +28,30 @@ typedef struct
 Student g_student;
 int g_hasStudent = 0;
 
+// 课程表条目结构体
+typedef struct
+{
+    int day;          // 星期：1-7
+    char time[12];    // 上课时间
+    char course[30];  // 课程名称
+    char room[20];    // 上课地点
+} ScheduleItem;
+
+// 每周课表数据
+static const ScheduleItem g_schedule[] = {
+    {1, "08:00", "高等数学", "1教101"},
+    {1, "10:00", "程序设计基础", "实验楼203"},
+    {2, "08:00", "大学英语", "2教205"},
+    {2, "14:00", "体育", "田径场"},
+    {3, "10:00", "线性代数", "1教102"},
+    {3, "16:00", "形势与政策", "3教301"},
+    {4, "08:00", "高等数学", "1教101"},
+    {4, "14:00", "计算机组成原理", "实验楼305"},
+    {5, "10:00", "C语言程序设计", "实验楼203"}
+};
+
+static const int g_scheduleCount = (int)(sizeof(g_schedule) / sizeof(g_schedule[0]));
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
