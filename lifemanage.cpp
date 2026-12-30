@@ -432,6 +432,31 @@ void dailySign()
     }
 }
 
+// 录入一条学生成绩
+void inputScore()
+{
+    if (g_scoreCount >= 50)
+    {
+        printf("成绩记录已满，无法继续录入。\n");
+        return;
+    }
+    printf("请输入学生学号：");
+    scanf("%19s", g_scores[g_scoreCount].id);
+    printf("请输入学生姓名：");
+    scanf("%29s", g_scores[g_scoreCount].name);
+    printf("请输入成绩：");
+    if (scanf("%f", &g_scores[g_scoreCount].score) != 1)
+    {
+        while (getchar() != '\n')
+        {
+        }
+        printf("成绩输入无效，本次录入取消。\n");
+        return;
+    }
+    g_scoreCount++;
+    printf("成绩录入成功！当前共有 %d 条记录。\n", g_scoreCount);
+}
+
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
 void scoreManage()
