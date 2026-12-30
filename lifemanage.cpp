@@ -120,7 +120,7 @@ void showMainMenu()
     printf(" 1. 个人信息管理\n");
     printf(" 2. 校园作息查询\n");
     printf(" 3. 每日打卡签到\n");
-    printf(" 4. 班级成绩管理\n");
+    printf(" 4. 班级成绩管理（成绩统计）\n");
     printf(" 5. 答辩抽签排序\n");
     printf(" 0. 退出系统\n");
     printf("=====================================\n");
