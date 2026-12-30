@@ -527,6 +527,31 @@ void sortScores()
     printf("成绩已按分数从高到低排序。\n");
 }
 
+// 按学号查询成绩
+void queryScore()
+{
+    char id[20];
+    int i;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    printf("请输入要查询的学号：");
+    scanf("%19s", id);
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        if (strcmp(g_scores[i].id, id) == 0)
+        {
+            printf("查询结果：学号 %s，姓名 %s，成绩 %.2f\n",
+                   g_scores[i].id, g_scores[i].name, g_scores[i].score);
+            return;
+        }
+    }
+    printf("未找到学号为 %s 的成绩记录。\n", id);
+}
+
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
 void scoreManage()
