@@ -132,7 +132,7 @@ void showMainMenu()
     printf(" 1. 个人信息管理\n");
     printf(" 2. 校园作息查询\n");
     printf(" 3. 每日打卡签到\n");
-    printf(" 4. 班级成绩管理\n");
+    printf(" 4. 班级成绩管理（录入/统计/排序/查询）\n");
     printf(" 5. 答辩抽签排序\n");
     printf(" 0. 退出系统\n");
     printf("=====================================\n");
@@ -552,12 +552,55 @@ void queryScore()
     printf("未找到学号为 %s 的成绩记录。\n", id);
 }
 
-// ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
+// ====================== 模块5：班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
 void scoreManage()
 {
-    printf("\n===== 班级成绩管理 =====\n");
-    printf("【功能待完善：请使用数组实现成绩录入、统计、排序】\n");
+    int choice;
+
+    while (1)
+    {
+        printf("\n===== 班级成绩管理 =====\n");
+        printf(" 1. 录入成绩\n");
+        printf(" 2. 统计平均分与最高分\n");
+        printf(" 3. 按分数从高到低排序\n");
+        printf(" 4. 按学号查询成绩\n");
+        printf(" 5. 查看全部成绩\n");
+        printf(" 0. 返回主菜单\n");
+        printf("请输入功能编号：");
+        if (scanf("%d", &choice) != 1)
+        {
+            while (getchar() != '\n')
+            {
+            }
+            printf("输入错误，请输入数字！\n");
+            continue;
+        }
+        switch (choice)
+        {
+            case 1:
+                inputScore();
+                break;
+            case 2:
+                showScoreStats();
+                break;
+            case 3:
+                sortScores();
+                showScores();
+                break;
+            case 4:
+                queryScore();
+                break;
+            case 5:
+                showScores();
+                break;
+            case 0:
+                return;
+            default:
+                printf("输入错误，请输入0-5的有效编号！\n");
+                break;
+        }
+    }
 }
 
 // ====================== 【待学生迭代6】答辩抽签排序（随机数算法知识点）======================
