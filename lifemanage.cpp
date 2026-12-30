@@ -57,6 +57,18 @@ int g_signTotal = 0;          // 累计签到次数
 int g_signStreak = 0;         // 连续签到天数
 char g_lastSignDate[11] = ""; // 最近一次签到的日期
 
+// 成绩记录结构体
+typedef struct
+{
+    char id[20];     // 学号
+    char name[30];   // 姓名
+    float score;     // 成绩
+} ScoreRecord;
+
+// 班级成绩数组
+ScoreRecord g_scores[50];
+int g_scoreCount = 0;
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
