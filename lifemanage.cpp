@@ -651,10 +651,90 @@ void defenseDraw()
 // 实训任务：掌握文件打开、关闭、读写、数据持久化
 void loadData()
 {
-    // 程序启动读取文件数据
+    FILE *fp = fopen("data.txt", "r");
+    int i;
+
+    if (fp == NULL)
+    {
+        return;
+    }
+    if (fscanf(fp, "%d", &g_hasStudent) != 1)
+    {
+        fclose(fp);
+        return;
+    }
+    if (g_hasStudent)
+    {
+        if (fscanf(fp, "%19s %29s %9s %29s %19s",
+                   g_student.id, g_student.name, g_student.gender,
+                   g_student.dorm, g_student.phone) != 5)
+        {
+            g_hasStudent = 0;
+            fclose(fp);
+            return;
+        }
+    }
+    if (fscanf(fp, "%d %d", &g_signTotal, &g_signStreak) != 2)
+    {
+        g_signTotal = 0;
+        g_signStreak = 0;
+    }
+    if (fscanf(fp, "%10s", g_lastSignDate) != 1)
+    {
+        g_lastSignDate[0] = '\0';
+    }
+    if (strcmp(g_lastSignDate, "-") == 0)
+    {
+        g_lastSignDate[0] = '\0';
+    }
+    if (fscanf(fp, "%d", &g_scoreCount) != 1)
+    {
+        g_scoreCount = 0;
+    }
+    if (g_scoreCount < 0)
+    {
+        g_scoreCount = 0;
+    }
+    if (g_scoreCount > 50)
+    {
+        g_scoreCount = 50;
+    }
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        if (fscanf(fp, "%19s %29s %f",
+                   g_scores[i].id, g_scores[i].name, &g_scores[i].score) != 3)
+        {
+            g_scoreCount = i;
+            break;
+        }
+    }
+    fclose(fp);
 }
 
 void saveData()
 {
-    // 程序退出保存数据到文件
+    FILE *fp = fopen("data.txt", "w");
+    int i;
+
+    if (fp == NULL)
+    {
+        printf("数据文件保存失败！\n");
+        return;
+    }
+    fprintf(fp, "%d\n", g_hasStudent);
+    if (g_hasStudent)
+    {
+        fprintf(fp, "%s %s %s %s %s\n",
+                g_student.id, g_student.name, g_student.gender,
+                g_student.dorm, g_student.phone);
+    }
+    fprintf(fp, "%d %d\n", g_signTotal, g_signStreak);
+    fprintf(fp, "%s\n", g_lastSignDate[0] != '\0' ? g_lastSignDate : "-");
+    fprintf(fp, "%d\n", g_scoreCount);
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        fprintf(fp, "%s %s %.2f\n",
+                g_scores[i].id, g_scores[i].name, g_scores[i].score);
+    }
+    fclose(fp);
 }
