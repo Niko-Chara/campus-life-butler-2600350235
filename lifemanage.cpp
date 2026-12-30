@@ -57,6 +57,18 @@ int g_signTotal = 0;          // 累计签到次数
 int g_signStreak = 0;         // 连续签到天数
 char g_lastSignDate[11] = ""; // 最近一次签到的日期
 
+// 成绩记录结构体
+typedef struct
+{
+    char id[20];     // 学号
+    char name[30];   // 姓名
+    float score;     // 成绩
+} ScoreRecord;
+
+// 班级成绩数组
+ScoreRecord g_scores[50];
+int g_scoreCount = 0;
+
 // ====================== 第一阶段：基础框架======================
 // 功能函数声明（所有模块预留空白接口，供后续迭代完善）
 void showMainMenu();                  // 主菜单界面【函数架构知识点】
@@ -120,7 +132,7 @@ void showMainMenu()
     printf(" 1. 个人信息管理\n");
     printf(" 2. 校园作息查询\n");
     printf(" 3. 每日打卡签到\n");
-    printf(" 4. 班级成绩管理（成绩统计）\n");
+    printf(" 4. 班级成绩管理（录入/统计/排序/查询）\n");
     printf(" 5. 答辩抽签排序\n");
     printf(" 0. 退出系统\n");
     printf("=====================================\n");
@@ -420,12 +432,175 @@ void dailySign()
     }
 }
 
-// ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
+// 录入一条学生成绩
+void inputScore()
+{
+    if (g_scoreCount >= 50)
+    {
+        printf("成绩记录已满，无法继续录入。\n");
+        return;
+    }
+    printf("请输入学生学号：");
+    scanf("%19s", g_scores[g_scoreCount].id);
+    printf("请输入学生姓名：");
+    scanf("%29s", g_scores[g_scoreCount].name);
+    printf("请输入成绩：");
+    if (scanf("%f", &g_scores[g_scoreCount].score) != 1)
+    {
+        while (getchar() != '\n')
+        {
+        }
+        printf("成绩输入无效，本次录入取消。\n");
+        return;
+    }
+    g_scoreCount++;
+    printf("成绩录入成功！当前共有 %d 条记录。\n", g_scoreCount);
+}
+
+// 统计平均分与最高分
+void showScoreStats()
+{
+    int i;
+    float sum = 0.0f;
+    float max;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    max = g_scores[0].score;
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        sum += g_scores[i].score;
+        if (g_scores[i].score > max)
+        {
+            max = g_scores[i].score;
+        }
+    }
+    printf("\n----- 成绩统计 -----\n");
+    printf("人数：%d\n", g_scoreCount);
+    printf("平均分：%.2f\n", sum / g_scoreCount);
+    printf("最高分：%.2f\n", max);
+}
+
+// 输出全部成绩
+void showScores()
+{
+    int i;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    printf("\n学号\t姓名\t成绩\n");
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        printf("%s\t%s\t%.2f\n", g_scores[i].id, g_scores[i].name, g_scores[i].score);
+    }
+}
+
+// 按成绩从高到低冒泡排序
+void sortScores()
+{
+    int i, j;
+    ScoreRecord temp;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    for (i = 0; i < g_scoreCount - 1; i++)
+    {
+        for (j = 0; j < g_scoreCount - 1 - i; j++)
+        {
+            if (g_scores[j].score < g_scores[j + 1].score)
+            {
+                temp = g_scores[j];
+                g_scores[j] = g_scores[j + 1];
+                g_scores[j + 1] = temp;
+            }
+        }
+    }
+    printf("成绩已按分数从高到低排序。\n");
+}
+
+// 按学号查询成绩
+void queryScore()
+{
+    char id[20];
+    int i;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    printf("请输入要查询的学号：");
+    scanf("%19s", id);
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        if (strcmp(g_scores[i].id, id) == 0)
+        {
+            printf("查询结果：学号 %s，姓名 %s，成绩 %.2f\n",
+                   g_scores[i].id, g_scores[i].name, g_scores[i].score);
+            return;
+        }
+    }
+    printf("未找到学号为 %s 的成绩记录。\n", id);
+}
+
+// ====================== 模块5：班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
 void scoreManage()
 {
-    printf("\n===== 班级成绩管理 =====\n");
-    printf("【功能待完善：请使用数组实现成绩录入、统计、排序】\n");
+    int choice;
+
+    while (1)
+    {
+        printf("\n===== 班级成绩管理 =====\n");
+        printf(" 1. 录入成绩\n");
+        printf(" 2. 统计平均分与最高分\n");
+        printf(" 3. 按分数从高到低排序\n");
+        printf(" 4. 按学号查询成绩\n");
+        printf(" 5. 查看全部成绩\n");
+        printf(" 0. 返回主菜单\n");
+        printf("请输入功能编号：");
+        if (scanf("%d", &choice) != 1)
+        {
+            while (getchar() != '\n')
+            {
+            }
+            printf("输入错误，请输入数字！\n");
+            continue;
+        }
+        switch (choice)
+        {
+            case 1:
+                inputScore();
+                break;
+            case 2:
+                showScoreStats();
+                break;
+            case 3:
+                sortScores();
+                showScores();
+                break;
+            case 4:
+                queryScore();
+                break;
+            case 5:
+                showScores();
+                break;
+            case 0:
+                return;
+            default:
+                printf("输入错误，请输入0-5的有效编号！\n");
+                break;
+        }
+    }
 }
 
 // ====================== 【待学生迭代6】答辩抽签排序（随机数算法知识点）======================
