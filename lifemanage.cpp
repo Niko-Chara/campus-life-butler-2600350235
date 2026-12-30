@@ -713,5 +713,28 @@ void loadData()
 
 void saveData()
 {
-    // 程序退出保存数据到文件
+    FILE *fp = fopen("data.txt", "w");
+    int i;
+
+    if (fp == NULL)
+    {
+        printf("数据文件保存失败！\n");
+        return;
+    }
+    fprintf(fp, "%d\n", g_hasStudent);
+    if (g_hasStudent)
+    {
+        fprintf(fp, "%s %s %s %s %s\n",
+                g_student.id, g_student.name, g_student.gender,
+                g_student.dorm, g_student.phone);
+    }
+    fprintf(fp, "%d %d\n", g_signTotal, g_signStreak);
+    fprintf(fp, "%s\n", g_lastSignDate[0] != '\0' ? g_lastSignDate : "-");
+    fprintf(fp, "%d\n", g_scoreCount);
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        fprintf(fp, "%s %s %.2f\n",
+                g_scores[i].id, g_scores[i].name, g_scores[i].score);
+    }
+    fclose(fp);
 }
