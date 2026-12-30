@@ -484,6 +484,49 @@ void showScoreStats()
     printf("最高分：%.2f\n", max);
 }
 
+// 输出全部成绩
+void showScores()
+{
+    int i;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    printf("\n学号\t姓名\t成绩\n");
+    for (i = 0; i < g_scoreCount; i++)
+    {
+        printf("%s\t%s\t%.2f\n", g_scores[i].id, g_scores[i].name, g_scores[i].score);
+    }
+}
+
+// 按成绩从高到低冒泡排序
+void sortScores()
+{
+    int i, j;
+    ScoreRecord temp;
+
+    if (g_scoreCount == 0)
+    {
+        printf("暂无成绩数据，请先录入。\n");
+        return;
+    }
+    for (i = 0; i < g_scoreCount - 1; i++)
+    {
+        for (j = 0; j < g_scoreCount - 1 - i; j++)
+        {
+            if (g_scores[j].score < g_scores[j + 1].score)
+            {
+                temp = g_scores[j];
+                g_scores[j] = g_scores[j + 1];
+                g_scores[j + 1] = temp;
+            }
+        }
+    }
+    printf("成绩已按分数从高到低排序。\n");
+}
+
 // ====================== 【待学生迭代5】班级成绩管理（数组+算法知识点）======================
 // 实训任务：掌握数组存储、遍历、排序、查询基础算法
 void scoreManage()
