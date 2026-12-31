@@ -125,5 +125,6 @@ campus-life-butler-2600350235/
 ├─ README.md
 ├─ .gitignore
 └─ docs/
-   └─ Git版本管理实训报告.docx
+   ├─ Git版本管理实训报告.docx
+   └─ Git版本管理实训报告.pdf
 ```
